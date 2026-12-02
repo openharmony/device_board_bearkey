@@ -367,10 +367,7 @@ static void *GnssThreadRun(void *arg)
             continue;
         }
         readCount += readNum;
-        // 读到换行时，处理读到的数据
-        if (nmeaData[readCount - lastword] == '\n' ||
-            nmeaData[readCount - lastword] == '\r') {
-            // '\r'替换为'\n'
+        if (nmeaData[readCount - lastword] == '\n' || nmeaData[readCount - lastword] == '\r') {
             nmeaData[readCount - lastword] = '\n';
             if (readCount < minLen) {
                 continue;
@@ -379,6 +376,10 @@ static void *GnssThreadRun(void *arg)
                 GNSS_FUNC_LOGI("nmeaData:%s", nmeaData);
             }
             tmp = strstr(nmeaData, "$GN");
+            tmp = (tmp != nullptr) ? (tmp) : (strstr(nmeaData, "$BD"));
+            tmp = (tmp != nullptr) ? (tmp) : (strstr(nmeaData, "$GQ"));
+            tmp = (tmp != nullptr) ? (tmp) : (strstr(nmeaData, "$GA"));
+            tmp = (tmp != nullptr) ? (tmp) : (strstr(nmeaData, "$GP"));
             // 处理从$GN开头,*XX结尾的一行数据
             if (readCount > minLen && nmeaData[readCount - minLen] == '*' && tmp != nullptr) {
                 cache.append(static_cast<const char *>(tmp), readCount - (tmp - nmeaData));
@@ -392,7 +393,6 @@ static void *GnssThreadRun(void *arg)
         }
     }
     GNSS_FUNC_LOGI("Gnss thread exit");
-
     return nullptr;
 }
 
