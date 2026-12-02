@@ -106,9 +106,9 @@ function copy_and_patch_kernel_source()
     fi
 
     #tzdriver
-    if [ -f $TZDRIVER_PATCH_FILE ]; then
-        bash $TZDRIVER_PATCH_FILE ${ROOT_DIR} ${KERNEL_SRC_TMP_PATH} ${DEVICE_NAME} ${KERNEL_VERSION}
-    fi
+    #if [ -f $TZDRIVER_PATCH_FILE ]; then
+    #    bash $TZDRIVER_PATCH_FILE ${ROOT_DIR} ${KERNEL_SRC_TMP_PATH} ${DEVICE_NAME} ${KERNEL_VERSION}
+    #fi
 
     #xpm
     if [ -f $XPM_PATCH_FILE ]; then
