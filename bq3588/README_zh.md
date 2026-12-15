@@ -95,7 +95,7 @@ apt-get install -y libxinerama-dev libxcursor-dev libxrandr-dev libxi-dev
 
 #### 前提条件
 
-1）注册GitCode账号。
+1）注册AtomGit 账号。
 
 2）注册SSH公钥。
 
@@ -109,11 +109,10 @@ git config --global user.email "your-email-address"
 git config --global credential.helper store
 ```
 
-4）安装码云repo工具，可以执行如下命令。
+4）安装 [AtomGit Repo 工具](https://atomgit.com/gitcode-dev/repo)，可以执行如下命令。
 
 ```
-curl -s https://gitee.com/oschina/repo/raw/fork_flow/repo-py3 \>
-/usr/local/bin/repo \
+curl -fsSL https://raw.atomgit.com/gitcode-dev/repo/raw/main/repo-py3 -o /usr/local/bin/repo
 
 chmod a+x /usr/local/bin/repo
 
@@ -148,7 +147,7 @@ sudo update-alternatives --install /usr/bin/python3 python3 {Python 3.8 路径} 
 1） 通过repo + ssh 下载（需注册公钥，请参考码云帮助中心）。
 
 ```
-repo init -u git@gitcode.com:openharmony/manifest.git -b master --no-repo-verify
+repo init -u git@atomgit.com:openharmony/manifest.git -b master --no-repo-verify
 
 repo sync -c
 
@@ -158,7 +157,7 @@ repo forall -c 'git lfs pull'
 2） 通过repo + https 下载。
 
 ```
-repo init -u https://gitcode.com/openharmony/manifest.git -b master --no-repo-verify
+repo init -u https://atomgit.com/openharmony/manifest.git -b master --no-repo-verify
 
 repo sync -c
 
